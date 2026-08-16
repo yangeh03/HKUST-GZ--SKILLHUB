@@ -1,5 +1,7 @@
 # HKUST(GZ)-SKILLHUB
 
+**Languages:** [English](README.md) | [简体中文](README.zh-CN.md)
+
 A community-curated hub of **Codex skills** for the HKUST(GZ) community — students, faculty, alumni, and staff.
 
 Each skill is a small, focused set of instructions (and optional scripts/assets) that teaches Codex how to handle a specific task: filling out a BPM reimbursement form, querying the campus library catalog, drafting a thesis-style cover letter, etc. Drop a skill folder into your local Codex skills directory and it's immediately available alongside the built-in ones.
