@@ -1,0 +1,28 @@
+{
+  "_comment": "Example payload for HKUST(GZ) BPM RBM reimbursement. Field names are best-effort; verify with `submit.py schema` or capture a real payload from the browser skill before relying on this verbatim.",
+  "Header": {
+    "Comment": ""
+  },
+  "FormData": {
+    "Form": {
+      "ProjectSupervisor": "lanhuili",
+      "GroupNO": "20250652",
+      "GroupProjectTitle": "PetSense: Smart Sensing and Interaction Framework for Pet-Centered Wearable Systems",
+      "InfoLessTenThousandFlag": true,
+      "InfoBelongTo": "Service"
+    },
+    "PurchaseList": [
+      {
+        "Description": "Tencent Cloud Lighthouse (4 vCPU, 8 GB RAM, 12 Mbps bandwidth) — 15-month package",
+        "Reason": "Deploy Cloud-Native Brain backend for the Memory-Enhanced Multimodal Agent (LLM and retrieval-augmented generation inference) supporting PetSense wearable experiments during the MPhil thesis project.",
+        "BrandModel": "Tencent Cloud Lighthouse — S5.4C8G / 12 Mbps",
+        "Function": "LLM inference and RAG serving and long-term memory storage for the agent",
+        "UsageFrequency": "24/7 continuous operation",
+        "PlacementLocation": "Tencent Cloud",
+        "Quantity": 1,
+        "UnitPrice": 880,
+        "TotalPrice": 880
+      }
+    ]
+  }
+}

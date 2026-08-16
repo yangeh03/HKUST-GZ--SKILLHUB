@@ -8,7 +8,18 @@ Codex alongside the built-in skills.
 
 | Skill | One-liner | Trigger when the user... |
 |-------|-----------|--------------------------|
-| [`hkust-rbm-reimbursement`](./hkust-rbm-reimbursement/) | Fills the HKUST(GZ) BPM form for RBM thesis purchase reimbursements via the user's Chrome (ChatGPT browser extension + HKUST SSO required). | asks to file a small-amount (< RMB 10,000) thesis purchase reimbursement — cloud server, hardware, API credits, conference fee, etc. |
+| [`hkust-rbm-reimbursement`](./hkust-rbm-reimbursement/) | Fills the HKUST(GZ) BPM form for RBM thesis purchase reimbursements via the user's Chrome (ChatGPT browser extension + HKUST SSO required). | asks to file a small-amount (< RMB 10,000) thesis purchase reimbursement — cloud server, hardware, API credits, conference fee, etc. **Recommended for one-off submissions.** |
+| [`hkust-rbm-reimbursement-cli`](./hkust-rbm-reimbursement-cli/) | Submits the same BPM form via the command line using `requests` + the user's HKUST SSO credentials. No browser, no extension required. | wants to file the same kind of reimbursement programmatically (batch jobs, CI, scheduled automation). Requires HKUST username + password. **Trade-off: brittle to SSO changes; not robust against MFA.** |
+
+## Choosing between the two reimbursement skills
+
+| Scenario | Use |
+|----------|-----|
+| Filing one reimbursement yourself | `hkust-rbm-reimbursement` (browser) |
+| Batch / scheduled / CI / programmatic | `hkust-rbm-reimbursement-cli` |
+| HKUST SSO has MFA enabled and you can't bypass it | `hkust-rbm-reimbursement` (browser can drive MFA UI) |
+| Sharing with alumni who don't trust scripts with their password | `hkust-rbm-reimbursement` (browser needs no credentials) |
+| You want to capture the exact payload once and replay it later | Run browser skill once, copy payload, then run CLI skill with that payload |
 
 ## How to add a new skill
 
@@ -34,7 +45,7 @@ Codex alongside the built-in skills.
    python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py skills/<your-skill-name>/
    ```
    Should print `Skill is valid!`. Description must not contain `<` or `>`.
-6. Update this README's catalog table (one row).
+6. Update this README's catalog table (one row, plus a row in the comparison table if your skill is a variant of another).
 7. Commit + push.
 
 ## Skill naming
@@ -50,3 +61,4 @@ Codex alongside the built-in skills.
 - **Don't auto-submit / auto-confirm destructive actions.** Build in a confirmation step.
 - **Cross-reference detail files.** Keep `SKILL.md` lean; push detail into `references/`.
 - **Document failure modes** in `references/troubleshooting.md` so other users can self-recover.
+- **CLI skills: declare what they require.** Be explicit about credentials, dependencies, network access, and brittleness to upstream changes.
