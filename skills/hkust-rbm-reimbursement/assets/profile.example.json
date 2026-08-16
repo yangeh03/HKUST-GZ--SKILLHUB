@@ -1,0 +1,8 @@
+{
+  "$schema": "https://example.com/hkust-rbm-reimbursement/profile.schema.json",
+  "_comment": "Example profile payload. The current version of the skill asks for these values interactively every run; this file is reserved for a future 'save my profile' feature and is NOT consumed by the workflow today.",
+  "project_supervisor_slug": "lanhuili",
+  "group_no": "20250652",
+  "group_project_title": "PetSense: Smart Sensing and Interaction Framework for Pet-Centered Wearable Systems",
+  "default_purchase_category": "cloud-server"
+}
